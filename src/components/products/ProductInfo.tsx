@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Star,
@@ -25,6 +25,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const [isAdding, setIsAdding] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const cartActionInFlightRef = useRef(false);
 
   const { isLoggedIn, isAuthReady } = useAuth();
   const { addToCart, isSyncing } = useCart();
@@ -86,15 +87,22 @@ export default function ProductInfo({ product }: { product: Product }) {
   const inStock = product.quantity > 0;
   const rating = Math.round(product.ratingsAverage);
 
-  async function handleAddToCart() {
-    if (!inStock || isAdding || isSyncing) return;
+  async function handleCartAction(buyNow = false) {
+    if (!inStock || cartActionInFlightRef.current || isSyncing) return;
 
+    cartActionInFlightRef.current = true;
     setIsAdding(true);
     setError("");
     setSuccess(false);
 
     try {
       await addToCart(product, qty);
+
+      if (buyNow) {
+        router.push("/checkout");
+        return;
+      }
+
       setSuccess(true);
 
       window.setTimeout(() => {
@@ -105,6 +113,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         error instanceof Error ? error.message : "Could not add product."
       );
     } finally {
+      cartActionInFlightRef.current = false;
       setIsAdding(false);
     }
   }
@@ -237,7 +246,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           type="button"
           disabled={!inStock || isAdding || isSyncing}
           aria-busy={isAdding}
-          onClick={handleAddToCart}
+          onClick={() => void handleCartAction()}
           className="flex items-center justify-center gap-2 rounded-lg bg-green-600 py-3 text-sm font-semibold text-white shadow-md shadow-green-600/20 transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isAdding ? (
@@ -259,11 +268,20 @@ export default function ProductInfo({ product }: { product: Product }) {
 
         <button
           type="button"
-          disabled={!inStock}
+          disabled={!inStock || isAdding || isSyncing}
+          aria-busy={isAdding}
+          onClick={() => void handleCartAction(true)}
           className="flex items-center justify-center gap-2 rounded-lg bg-gray-900 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Zap size={16} />
-          Buy Now
+          {isAdding ? (
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+            />
+          ) : (
+            <Zap size={16} />
+          )}
+          <span>{isAdding ? "Adding..." : "Buy Now"}</span>
         </button>
       </div>
 
