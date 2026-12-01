@@ -105,7 +105,7 @@ export default function HeroSlider() {
                   <Link
                     href={slide.secondaryLink}
                     tabIndex={activeSlide === index ? 0 : -1}
-                    className="flex h-11 w-[134px] items-center justify-center rounded-lg border border-white bg-transparent text-base font-semibold text-white! transition-colors motion-fast hover:bg-white hover:text-green-700!"
+                    className="flex h-11 w-[134px] items-center justify-center rounded-lg border border-white bg-transparent text-base font-semibold text-white transition-colors motion-fast hover:bg-white hover:text-green-700"
                   >
                     {slide.secondaryText}
                   </Link>

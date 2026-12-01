@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bike, ShieldCheck, Star } from "lucide-react";
 import SignupForm from "@/components/auth/SignupForm";
+import GuestOnlyGuard from "@/components/auth/GuestOnlyGuard";
 
 const features = [
   {
@@ -60,6 +61,7 @@ function TestimonialAvatar() {
 
 export default function SignupPage() {
   return (
+    <GuestOnlyGuard>
     <main className="flex-1 bg-[#f9fafb] px-4 py-6 sm:px-6 md:bg-white md:px-4 md:py-4 lg:bg-[#f9fafb] lg:px-2 lg:py-2">
       <div className="mx-auto grid w-full max-w-7xl items-start gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-2 lg:gap-10">
         <section className="mx-auto w-full max-w-xl md:mx-0 md:max-w-none lg:max-w-none lg:pt-4 lg:pl-4">
@@ -146,5 +148,6 @@ export default function SignupPage() {
         </section>
       </div>
     </main>
+    </GuestOnlyGuard>
   );
 }

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import LoginForm from "@/components/auth/LoginForm";
+import GuestOnlyGuard from "@/components/auth/GuestOnlyGuard";
 
 const benefits = [
   { label: "Free Delivery", icon: Truck },
@@ -66,6 +67,7 @@ function FacebookIcon() {
 
 export default function LoginPage() {
   return (
+    <GuestOnlyGuard>
     <main className="flex-1 bg-[#f9fafb] px-6 py-2 sm:px-6 md:bg-white md:px-4 md:py-4 lg:bg-[linear-gradient(to_right,#ffffff_50%,#f9fafb_50%)] lg:px-4 lg:py-4">
       <div className="mx-auto grid w-full max-w-7xl items-start gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-2 lg:gap-10">
         <section className="hidden md:flex md:flex-col md:items-center md:justify-center md:self-center lg:flex lg:flex-col lg:items-center lg:justify-center lg:self-center">
@@ -176,5 +178,6 @@ export default function LoginPage() {
         </section>
       </div>
     </main>
+    </GuestOnlyGuard>
   );
 }

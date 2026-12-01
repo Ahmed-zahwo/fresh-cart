@@ -515,7 +515,7 @@ function CartPageSession() {
                     href="/checkout"
                     aria-disabled={isDisabled}
                     tabIndex={isDisabled ? -1 : undefined}
-                    className={`mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-green-600 to-green-700 px-4 py-4 text-sm font-semibold text-white! shadow-lg shadow-green-100 ${
+                    className={`mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-green-600 to-green-700 px-4 py-4 text-sm font-semibold text-white shadow-lg shadow-green-100 ${
                       isDisabled
                         ? "pointer-events-none opacity-60"
                         : "transition hover:bg-green-700"
